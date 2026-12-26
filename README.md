@@ -64,7 +64,10 @@ Compilation also needs JDOM2; Gradle resolves it, or uses the existing cache wit
 
 The output is `build/libs/cooja-energy-harvesting.jar`. Keep that file and
 `cooja.config` in this project folder, and add this folder to Cooja's project/
-extension directories. A saved `.csc` may include an absolute project path:
+extension directories. For a headless run, pass a user settings file using
+`--config=/path/cooja-user.config`; that file must contain
+`DEFAULT_PROJECTDIRS=/absolute/path/to/cooja-energy-harvesting`. A saved `.csc`
+also records the extension requirement, but does not install it by itself:
 
 ```xml
 <project EXPORT="discard">/absolute/path/to/cooja-energy-harvesting</project>

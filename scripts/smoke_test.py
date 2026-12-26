@@ -95,7 +95,7 @@ def main():
     firmware = project / "examples/firmware"
     with (output / "firmware-build.log").open("w") as log:
         subprocess.run(["make", "-C", str(firmware), f"CONTIKI={contiki}", "TARGET=z1", "-j2"], stdout=log, stderr=subprocess.STDOUT, check=True)
-    elf = firmware / "eh-demo.z1"
+    elf = firmware / "build/z1/eh-demo.z1"
     properties = output / "smoke.properties"
     properties.write_text("""source=constant
 constant.power_mw=2
@@ -114,7 +114,7 @@ telemetry.csv=energy.csv
     scenario(elf, project, properties, output, args.duration).write(cfg, encoding="utf-8", xml_declaration=True)
     user_config = output / "cooja-user.config"
     # Do not let an unrelated user's default extension list affect this test.
-    user_config.write_text("DEFAULT_PROJECTDIRS=\n", encoding="ascii")
+    user_config.write_text(f"DEFAULT_PROJECTDIRS={project}\n", encoding="utf-8")
     command = ["java", "--enable-native-access=ALL-UNNAMED", "-Djava.awt.headless=true", "-jar", str(cooja / "build/libs/cooja.jar"),
                "--no-gui", "--no-log-color", "--autostart", f"--contiki={contiki}", f"--cooja={cooja}",
                f"--config={user_config}", f"--logdir={output}", str(cfg)]
