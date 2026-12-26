@@ -1,0 +1,10 @@
+.gradle/
+build/
+*.log
+examples/output/
+examples/firmware/*.z1
+examples/firmware/*.sky
+examples/firmware/*.elf
+examples/firmware/*.map
+examples/firmware/*.o
+examples/firmware/*.d

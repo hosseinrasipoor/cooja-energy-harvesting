@@ -1,0 +1,40 @@
+plugins {
+  id 'java'
+}
+
+group = 'org.cooja.eh'
+version = '0.1.0'
+
+repositories { mavenCentral() }
+
+// Match the Java version required by the Cooja installation being extended.
+java {
+  toolchain { languageVersion = JavaLanguageVersion.of(25) }
+  withSourcesJar()
+}
+
+def coojaJar = providers.gradleProperty('coojaJar')
+  .orElse(providers.environmentVariable('COOJA_JAR'))
+  .orElse('../../contiki-ng/tools/cooja/build/libs/cooja.jar')
+
+dependencies {
+  compileOnly files(coojaJar)
+  compileOnly 'org.jdom:jdom2:2.0.6.1'
+}
+
+tasks.named('compileJava') {
+  doFirst {
+    if (!file(coojaJar.get()).isFile()) {
+      throw new GradleException('Build Cooja first, then pass -PcoojaJar=/path/to/cooja.jar')
+    }
+  }
+}
+
+tasks.named('jar') { archiveFileName = 'cooja-energy-harvesting.jar' }
+tasks.named('test') { enabled = false }
+tasks.register('modelTest', JavaExec) {
+  dependsOn tasks.named('testClasses')
+  classpath = sourceSets.test.runtimeClasspath
+  mainClass = 'org.cooja.eh.model.ModelTests'
+}
+tasks.named('check') { dependsOn tasks.named('modelTest') }

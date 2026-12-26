@@ -1,0 +1,12 @@
+The plugin/model/example sources are original project code under the MIT license.
+They are not a copy or mechanical namespace rewrite of SensEH.
+
+The Gradle wrapper scripts and gradle/wrapper/gradle-wrapper.jar are Gradle
+distribution tooling under the Apache License, Version 2.0. Their existing
+copyright/license notices are retained. The wrapper was obtained from the
+local Cooja checkout at fabff3ee41eeeb6f3de7bd11f7c9cdf0a7d7dfc4.
+Gradle: https://github.com/gradle/gradle
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+Cooja/Contiki-NG and their dependencies retain their respective licenses;
+their binaries and source trees are not bundled in the plugin jar.
