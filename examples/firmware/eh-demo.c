@@ -8,7 +8,10 @@
 #include <stdio.h>
 #include <string.h>
 
-volatile uint8_t eh_plugin_mode = 1;
+#ifndef EH_PLUGIN_MODE
+#define EH_PLUGIN_MODE 1
+#endif
+volatile uint8_t eh_plugin_mode = EH_PLUGIN_MODE;
 volatile uint32_t eh_plugin_battery_mj = 15000;
 volatile uint8_t eh_plugin_power_ok = 1;
 
