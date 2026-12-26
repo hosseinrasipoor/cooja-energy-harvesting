@@ -8,8 +8,11 @@ of the old SensEH GUI.
 
 **Status:** development version 0.1.0. Compiles against Cooja commit
 `fabff3ee41eeeb6f3de7bd11f7c9cdf0a7d7dfc4` with Java 25. Energy-model tests pass.
-Real Cooja/firmware integration testing is in progress; no GitHub release has been
-published. Compatibility with other Cooja commits is not yet established.
+Three real, headless Cooja integration cases pass on two emulated Z1 motes:
+depletion/recovery, state-measured consumption with synthetic solar input, and
+firmware-owned battery isolation. See [TESTING.md](TESTING.md). The GUI has not
+been manually tested. No GitHub release has been published; compatibility with
+other Cooja commits is not yet established.
 
 ## What it does
 
@@ -137,13 +140,19 @@ The bridge example requires a working MSP430 compiler and Z1 support:
 ```sh
 python3 scripts/smoke_test.py \
   --contiki /absolute/path/to/contiki-ng \
-  --cooja /absolute/path/to/cooja
+  --cooja /absolute/path/to/cooja \
+  --case constant-gating
 ```
 
 This builds the example, creates a new two-Z1 scenario and runs Cooja headlessly.
 It checks telemetry, energy balance, depletion/recovery, symbol attachment and
 firmware gate messages. It is a synthetic integration fixture, not a radio-network
 performance experiment. It does not evaluate routing scalability or thermoelectric physics.
+
+Run the other cases with `--case msp430-solar` and `--case firmware-owned`.
+Each invocation creates a separate output directory containing the exact firmware,
+extension jar, configuration, logs and `result.json`. Use `--output` to choose a
+new directory. Never reuse a previous output directory.
 
 ## Model scope and limitations
 
@@ -159,8 +168,6 @@ performance experiment. It does not evaluate routing scalability or thermoelectr
   difference is explicitly exported as `unserved_j`, not hidden as negative storage.
 - Changes to physics/configuration require a simulation restart; running results are
   not silently reset by loading a new profile halfway through a run.
-- No star count, publication outcome, speedup or equivalence with a legacy experiment
-  is claimed by this development prototype.
 
 ## Contributing and license
 
